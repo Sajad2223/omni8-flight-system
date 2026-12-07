@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Omni8 project",
+  "description": {"": "Build the Standalone V2 aircraft and native selection sets in a new Fusion document."},
+  "version": "1.0.0",
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

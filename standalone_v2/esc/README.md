@@ -1,0 +1,23 @@
+# Eight integrated motor controllers
+
+Each NXP MCXA133 runs a sensorless three-phase motor controller derived from AM32. All eight use the same programming image initially. One NXP MCU-Link or compatible SWD probe can program the channels in succession. The STM32 flight-controller image uses its own separate SWD header. Check connector orientation and voltage reference against the PCB assembly drawing. Power the target through its protected fixture and keep motor phase leads disconnected while programming.
+
+**Factory first-article image.** The combined Intel HEX contains the PB2 bootloader at 0x0000, the FRDM_A153 application at 0x4000 and the 192-byte parameter record at 0xE000. Flash and read back each channel. The target name is NXP's documented build choice for this **MCXA133**. Use a single erase/program operation per part so a second erase cannot remove the first image. With NXP LinkServer, the documented form is `LinkServer flash MCXA133 load esc_first_article_8A.hex`. Verify byte-for-byte readback against the HEX using the probe. [Combined factory HEX](../results/firmware/esc_first_article_8A.hex) · [NXP programming guide](https://www.nxp.com/document/guide/getting-started-with-the-mr-esc-am32%3AGS-MR-ESC-AM32)
+
+The first-article configuration selects centred RC PWM, nominal pulse endpoints 1000 and 2000 µs, a 1500 µs neutral, signed rotation, disabled stick calibration, and disabled RC-car reverse. The application checks the critical mode fields on boot. It holds outputs off when those fields are missing or wrong. The software current-limit setting is **8 A per channel**. Calibrate the current readout and protect each test branch independently. This configuration is for reduced-load testing. The 85 °C software temperature and the programmable current loop do not establish winding, MOSFET or harness temperature limits. The Kv field quantizes to 860 Kv, the lower of two equally close values to the motor's 880 Kv rating. Verify the 14-pole setting and both physical spin directions on the actual motors.
+
+**Pulse timing.** The aircraft emits 200 Hz PWM. The ESC commits each valid pulse width only when the next valid pulse arrives within about 13 ms. Consequently, the last pulse shortened by an asynchronous gate opening cannot by itself request opposite thrust. After a gap, a new pair starts at neutral. Missing pulses for approximately 83 ms invoke the ESC's armed signal-loss path. The STM32 suppresses PWM on loss of fresh commands after 400 ms. Neither interval includes mechanical coast-down. The flight controller requires 2.5 s of armed-neutral output before drive. Verify startup tones, measured neutral span, cutoff timing and the shaft stopping time on each channel with the exact loaded battery and fixture.
+
+**Rebuild.** The archive contains the actual MCXA153/133 target source, upstream notices and both build trees used to generate the image. It includes all code needed by these targets. Other MCU families have been omitted. The project uses AM32 application commit `54b5342c296b5dd7880da1ae67b723573b5892f1` and bootloader commit `0967a86fb05b43b40572928b03494c9ff941497f`. The generic application release tag v2.20 predates the MCXA port. Our application changes are the guarded boot settings, shorter missing-PWM timeout in `app/Src/main.c`, and consecutive-pulse handling in `app/Src/signal.c` and `app/Inc/omni_pulse.h`. Store each aircraft’s measured motor and propeller calibration on its central STM32. [Target sources and licenses](am32_target_sources.zip) · [Upstream AM32](https://github.com/am32-firmware/AM32/tree/54b5342c296b5dd7880da1ae67b723573b5892f1) · [Upstream bootloader](https://github.com/am32-firmware/AM32-bootloader/tree/0967a86fb05b43b40572928b03494c9ff941497f)
+
+From this version's root, with Python 3, make and Arm GNU on PATH, run these commands. Arm GNU 14.3.1 was used for the distributed build.
+
+```sh
+mkdir -p tmp/esc
+unzip -q esc/am32_target_sources.zip -d tmp/esc
+make -C tmp/esc/boot ARM_SDK_PREFIX=arm-none-eabi- AM32_A153_BOOTLOADER_PB2
+make -C tmp/esc/app ARM_SDK_PREFIX=arm-none-eabi- FRDM_A153
+python3 esc/factory_image.py tmp/esc/boot/obj/AM32_A153_BOOTLOADER_PB2_V18.hex tmp/esc/app/obj/AM32_FRDM_A153_2.20.hex tmp/esc/esc_first_article_8A.hex
+```
+
+`--reverse` on the packer reverses the phase-order setting for an identified motor. Confirm the direction on the fixture before releasing a harness. The packer checks Intel HEX checksums, non-overlapping sectors, stack and Thumb reset vectors. Tune motor response, current sensing, signed thrust, braking transients, dwell and operating limits on the assembled hardware before replacing the commissioning profile.

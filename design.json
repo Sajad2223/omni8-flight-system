@@ -1,0 +1,141 @@
+{
+  "revision": "A-study",
+  "coordinate_frame": "Body FLU (x forward, y left, z up). Geometric origin at cube centre; authority calculations assume the mass centre is here.",
+  "rotor_count": 8,
+  "first_azimuth_deg": 0,
+  "azimuth_step_deg": 45,
+  "radius_mm": 300,
+  "height_offset_mm": 85,
+  "cant_deg": 35,
+  "rotor_convention": "Ring comparison only. In this archived geometry s=(-1)^i, centres=(R cos(phi), R sin(phi), s h), axes=(-s sin(cant) sin(phi), s sin(cant) cos(phi), cos(cant)). For the delivered cubic aircraft use cube.rotors.",
+  "nominal_prop_diameter_mm": 254,
+  "clearance_prop_diameter_mm": 260,
+  "board_width_mm": 120,
+  "board_height_mm": 120,
+  "board_mount_hole_spacing_mm": 108,
+  "board_mount_hole_diameter_mm": 3.2,
+  "battery_cells_series": 4,
+  "primary_geometry": "cube",
+  "cube": {
+    "disk_coordinate_mm": 145,
+    "guard_coordinate_mm": 310,
+    "source": "Brescianini and D'Andrea, Design, Modeling and Control of an Omni-Directional Aerial Vehicle, eqs. 9\u201310. FLU columns reordered 1,5,2,6,4,8,3,7; four positive thrust axes point up and four down.",
+    "rotors": [
+      {
+        "motor": 1,
+        "center_mm": [
+          145,
+          145,
+          145
+        ],
+        "axis_flu": [
+          -0.7886751345948129,
+          0.21132486540518708,
+          0.5773502691896258
+        ],
+        "positive_spin": "CW"
+      },
+      {
+        "motor": 2,
+        "center_mm": [
+          145,
+          145,
+          -145
+        ],
+        "axis_flu": [
+          0.7886751345948129,
+          -0.21132486540518708,
+          0.5773502691896258
+        ],
+        "positive_spin": "CCW"
+      },
+      {
+        "motor": 3,
+        "center_mm": [
+          -145,
+          145,
+          145
+        ],
+        "axis_flu": [
+          0.21132486540518708,
+          0.7886751345948129,
+          -0.5773502691896258
+        ],
+        "positive_spin": "CW"
+      },
+      {
+        "motor": 4,
+        "center_mm": [
+          -145,
+          145,
+          -145
+        ],
+        "axis_flu": [
+          -0.21132486540518708,
+          -0.7886751345948129,
+          -0.5773502691896258
+        ],
+        "positive_spin": "CCW"
+      },
+      {
+        "motor": 5,
+        "center_mm": [
+          -145,
+          -145,
+          145
+        ],
+        "axis_flu": [
+          0.7886751345948129,
+          -0.21132486540518708,
+          0.5773502691896258
+        ],
+        "positive_spin": "CW"
+      },
+      {
+        "motor": 6,
+        "center_mm": [
+          -145,
+          -145,
+          -145
+        ],
+        "axis_flu": [
+          -0.7886751345948129,
+          0.21132486540518708,
+          0.5773502691896258
+        ],
+        "positive_spin": "CCW"
+      },
+      {
+        "motor": 7,
+        "center_mm": [
+          145,
+          -145,
+          145
+        ],
+        "axis_flu": [
+          -0.21132486540518708,
+          -0.7886751345948129,
+          -0.5773502691896258
+        ],
+        "positive_spin": "CW"
+      },
+      {
+        "motor": 8,
+        "center_mm": [
+          145,
+          -145,
+          -145
+        ],
+        "axis_flu": [
+          0.21132486540518708,
+          0.7886751345948129,
+          -0.5773502691896258
+        ],
+        "positive_spin": "CCW"
+      }
+    ]
+  },
+  "flight_controller": "Holybro Pixhawk 4 (full size)",
+  "companion": "Raspberry Pi 5",
+  "radio": "RadioLink AT9S Pro"
+}

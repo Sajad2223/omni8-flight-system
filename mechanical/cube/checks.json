@@ -1,0 +1,48 @@
+{
+  "variant": "mixed",
+  "visual_prop_envelope": "279.4 mm APC 11-inch candidate, bounded pitched profile",
+  "disk_diameter_checked_mm": 260.0,
+  "guard_half_side_mm": 310,
+  "outer_joint_bounds_mm": [
+    634,
+    634,
+    634
+  ],
+  "planar_net_nominal_min_clearance_mm": 37.94,
+  "arm_tube_lower_bound_clearance_mm": 26.31,
+  "cage_tube_lower_bound_clearance_mm": 52.96,
+  "disk_to_disk_sphere_bound_mm": 30.0,
+  "disk_to_disk_support_bound_mm": 77.71,
+  "printed_joint_to_disk_lower_bound_mm": 24.24,
+  "printed_solid_volume_budget_g": 452.5,
+  "tube_mass_estimate_g": 261.7,
+  "print_types": 15,
+  "printed_count": 43,
+  "APC_11x5p5R_fit_study": {
+    "disk_diameter_checked_mm": 279.4,
+    "planar_net_nominal_min_clearance_mm": 28.46,
+    "arm_tube_lower_bound_clearance_mm": 25.24,
+    "cage_tube_lower_bound_clearance_mm": 48.27,
+    "disk_to_disk_sphere_bound_mm": 10.6,
+    "disk_to_disk_support_bound_mm": 61.87,
+    "printed_joint_to_disk_lower_bound_mm": 19.39,
+    "pitched_blade_profile": {
+      "inner_radius_and_half_height_mm": [
+        109.0,
+        13.0
+      ],
+      "outer_radius_and_half_height_mm": [
+        141.0,
+        4.0
+      ],
+      "stationary_hardware_and_other_motors_mm": 15.71,
+      "core_electronics_post_envelopes_mm": 21.18,
+      "ideal_taut_net_mm": 26.34,
+      "other_rotor_swept_profile_mm": 55.13,
+      "assumed_runout_installation_flex_per_rotor_mm": 6.0,
+      "stationary_hardware_residual_mm": 9.71,
+      "ideal_net_residual_before_net_deflection_mm": 20.34,
+      "rotor_pair_residual_mm": 43.13
+    }
+  }
+}
